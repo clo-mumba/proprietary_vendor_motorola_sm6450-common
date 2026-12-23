@@ -6,11 +6,7 @@ soong_namespace {
     imports: [
         "device/motorola/sm6450-common",
         "hardware/motorola",
-        "hardware/qcom-caf/sm8450-6.6",
-        "hardware/qcom-caf/wlan",
-        "vendor/qcom/opensource/commonsys/display",
-        "vendor/qcom/opensource/commonsys-intf/display",
-        "vendor/qcom/opensource/dataservices",
+        "hardware/qcom-caf/sm8450",
     ],
 }
 
@@ -846,7 +842,7 @@ cc_prebuilt_library_shared {
                 "libhardware",
                 "libbinder_ndk",
                 "android.hardware.bluetooth@1.0-impl-qti",
-                "vendor.qti.hardware.fm-V1-ndk_vendor",
+                "vendor.qti.hardware.fm-V1-ndk",
                 "libqmi_cci",
                 "libqmi",
                 "libqmiservices",
@@ -12223,61 +12219,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.fm-V1-ndk_vendor",
-    stem: "vendor.qti.hardware.fm-V1-ndk",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.qti.hardware.fm-V1-ndk.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.fm@1.0_vendor",
-    stem: "vendor.qti.hardware.fm@1.0",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/vendor.qti.hardware.fm@1.0.so",
-            ],
-            shared_libs: [
-                "libhidlbase",
-                "liblog",
-                "libutils",
-                "libcutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "vendor.qti.hardware.mwqemadapteraidlservice-V1-ndk",
     owner: "motorola",
     strip: {
@@ -14392,9 +14333,6 @@ android_app_import {
     name: "CneApp",
     owner: "motorola",
     apk: "proprietary/vendor/app/CneApp/CneApp.apk",
-    required: [
-        "CneApp.libvndfwk_detect_jni.qti_vendor_symlink",
-    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -14463,9 +14401,6 @@ android_app_import {
     name: "QtiTelephony",
     owner: "motorola",
     apk: "proprietary/system_ext/priv-app/QtiTelephony/QtiTelephony.apk",
-    required: [
-        "QtiTelephonyCompat",
-    ],
     certificate: "platform",
     dex_preopt: {
         enabled: false,
@@ -15499,7 +15434,7 @@ cc_prebuilt_binary {
                 "libbinder_ndk",
                 "android.hardware.bluetooth-V1-ndk",
                 "android.hardware.bluetooth@1.0-impl-qti",
-                "vendor.qti.hardware.fm-V1-ndk_vendor",
+                "vendor.qti.hardware.fm-V1-ndk",
                 "vendor.qti.hardware.fm-impl",
                 "android.hardware.bluetooth@aidl-impl-qti",
                 "vendor.qti.hardware.bttpi-V3-ndk",
@@ -15507,7 +15442,7 @@ cc_prebuilt_binary {
                 "libqmi",
                 "libqmiservices",
                 "libsoc_helper",
-                "vendor.qti.hardware.fm@1.0_vendor",
+                "vendor.qti.hardware.fm@1.0",
                 "vendor.qti.hardware.bttpi-impl",
                 "libqti_vndfwk_detect_vendor",
                 "vendor.qti.hardware.bluetooth_sar@aidl-impl",
@@ -17606,31 +17541,6 @@ cc_prebuilt_library_shared {
                 "android.hardware.bluetooth.audio-V3-ndk",
                 "vendor.qti.hardware.fm-V1-ndk",
                 "vendor.qti.hardware.fm@1.0",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    system_ext_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "vendor.qti.hardware.fm-V1-ndk",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/system_ext/lib64/vendor.qti.hardware.fm-V1-ndk.so",
-            ],
-            shared_libs: [
-                "libbinder_ndk",
                 "libc++",
                 "libc",
                 "libm",
